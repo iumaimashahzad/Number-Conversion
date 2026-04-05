@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Conversion Tool - Umaima Shahzad</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 700px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .student-info {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+
+        .input-section {
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .results {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .results h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .result-value {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            color: #333;
+            word-break: break-all;
+            text-align: right;
+            max-width: 60%;
+        }
+
+        .error {
+            color: #e74c3c;
+            text-align: center;
+            padding: 15px;
+            background: #ffeaea;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .conversion-table {
+            margin-top: 30px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .info-box {
+            background: #e8f4fd;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+            color: #555;
+        }
+
+        .info-box li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔢 Number Conversion Tool</h1>
+        <p class="student-info">Created by: Umaima Shahzad | Assignment 3: Data Conversions</p>
+
+        <div class="input-section">
+            <label for="numberInput">Enter a Number:</label>
+            <input type="text" id="numberInput" placeholder="e.g., 255, 1010, FF, 377">
+        </div>
+
+        <div class="input-section">
+            <label for="baseSelect">Select Input Base:</label>
+            <select id="baseSelect">
+                <option value="10">Decimal (Base 10)</option>
+                <option value="2">Binary (Base 2)</option>
+                <option value="8">Octal (Base 8)</option>
+                <option value="16">Hexadecimal (Base 16)</option>
+            </select>
+        </div>
+
+        <button class="btn" onclick="convertNumber()">Convert Number</button>
+
+        <div id="results"></div>
+
+        <div class="info-box">
+            <h3>📚 Number Systems Guide</h3>
+            <ul>
+                <li><strong>Decimal (Base 10):</strong> Uses digits 0-9 (Normal numbers)</li>
+                <li><strong>Binary (Base 2):</strong> Uses digits 0 and 1 (Computer language)</li>
+                <li><strong>Octal (Base 8):</strong> Uses digits 0-7</li>
+                <li><strong>Hexadecimal (Base 16):</strong> Uses digits 0-9 and A-F</li>
+            </ul>
+        </div>
+
+        <div class="conversion-table">
+            <h2>📊 Quick Reference Table</h2>
+            <table>
+                <tr>
+                    <th>Decimal</th>
+                    <th>Binary</th>
+                    <th>Octal</th>
+                    <th>Hexadecimal</th>
+                </tr>
+                <tr><td>0</td><td>0000</td><td>0</td><td>0</td></tr>
+                <tr><td>1</td><td>0001</td><td>1</td><td>1</td></tr>
+                <tr><td>2</td><td>0010</td><td>2</td><td>2</td></tr>
+                <tr><td>3</td><td>0011</td><td>3</td><td>3</td></tr>
+                <tr><td>4</td><td>0100</td><td>4</td><td>4</td></tr>
+                <tr><td>5</td><td>0101</td><td>5</td><td>5</td></tr>
+                <tr><td>6</td><td>0110</td><td>6</td><td>6</td></tr>
+                <tr><td>7</td><td>0111</td><td>7</td><td>7</td></tr>
+                <tr><td>8</td><td>1000</td><td>10</td><td>8</td></tr>
+                <tr><td>9</td><td>1001</td><td>11</td><td>9</td></tr>
+                <tr><td>10</td><td>1010</td><td>12</td><td>A</td></tr>
+                <tr><td>11</td><td>1011</td><td>13</td><td>B</td></tr>
+                <tr><td>12</td><td>1100</td><td>14</td><td>C</td></tr>
+                <tr><td>13</td><td>1101</td><td>15</td><td>D</td></tr>
+                <tr><td>14</td><td>1110</td><td>16</td><td>E</td></tr>
+                <tr><td>15</td><td>1111</td><td>17</td><td>F</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function convertNumber() {
+            const input = document.getElementById('numberInput').value.trim().toUpperCase();
+            const base = parseInt(document.getElementById('baseSelect').value);
+            const resultsDiv = document.getElementById('results');
+
+            if (!input) {
+                resultsDiv.innerHTML = '<div class="error">⚠️ Please enter a number!</div>';
+                return;
+            }
+
+            // Validate input based on selected base
+            let validChars;
+            switch(base) {
+                case 2:
+                    validChars = /^[01]+$/;
+                    break;
+                case 8:
+                    validChars = /^[0-7]+$/;
+                    break;
+                case 10:
+                    validChars = /^[0-9]+$/;
+                    break;
+                case 16:
+                    validChars = /^[0-9A-F]+$/;
+                    break;
+            }
+
+            if (!validChars.test(input)) {
+                resultsDiv.innerHTML = `<div class="error">⚠️ Invalid input for selected base! Please check your number.</div>`;
+                return;
+            }
+
+            // Convert to decimal first
+            const decimal = parseInt(input, base);
+
+            if (isNaN(decimal)) {
+                resultsDiv.innerHTML = '<div class="error">⚠️ Invalid number format!</div>';
+                return;
+            }
+
+            // Convert to all bases
+            const binary = decimal.toString(2);
+            const octal = decimal.toString(8);
+            const hex = decimal.toString(16).toUpperCase();
+
+            // Display results
+            resultsDiv.innerHTML = `
+                <div class="results">
+                    <h2>✅ Conversion Results</h2>
+                    <div class="result-item">
+                        <span class="result-label">Decimal (Base 10):</span>
+                        <span class="result-value">${decimal}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Binary (Base 2):</span>
+                        <span class="result-value">${binary}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Octal (Base 8):</span>
+                        <span class="result-value">${octal}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Hexadecimal (Base 16):</span>
+                        <span class="result-value">${hex}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Allow Enter key to trigger conversion
+        document.getElementById('numberInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                convertNumber();
+            }
+        });
+    </script>
+</body>
+</html>
